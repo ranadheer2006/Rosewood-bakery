@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Rosewood Bakery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/glassmorphism.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            height: 40vh;
+            background-color: var(--light-beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--warm-brown);
+            padding-top: var(--nav-height);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        .contact-info-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(107, 79, 79, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .contact-icon-box {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon-box i {
+            font-size: 1.5rem;
+            color: var(--rose-pink);
+            background: var(--soft-cream);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+
+        .contact-info-text h4 {
+            font-size: 1.2rem;
+            color: var(--warm-brown);
+            margin-bottom: 5px;
+        }
+        
+        .contact-info-text p {
+            color: #666;
+        }
+
+        /* Form (similar to events) */
+        .form-group { margin-bottom: 25px; }
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(107, 79, 79, 0.2);
+            border-radius: 8px;
+            background: #fafafa;
+            font-family: var(--font-body);
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            background: #fff;
+        }
+        
+        .map-section {
+            width: 100%;
+            height: 400px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 50px;
+        }
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(0.5) contrast(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar scrolled" style="background-color: var(--soft-cream);">
+        <a href="index.html" class="logo" style="color: var(--warm-brown);">Rosewood</a>
+        <ul class="nav-links">
+            <li><a href="index.html" style="color: var(--warm-brown);">Home</a></li>
+            <li><a href="about.html" style="color: var(--warm-brown);">Our Story</a></li>
+            <li><a href="menu.html" style="color: var(--warm-brown);">Menu</a></li>
+            <li><a href="gallery.html" style="color: var(--warm-brown);">Gallery</a></li>
+            <li><a href="events.html" style="color: var(--warm-brown);">Events</a></li>
+            <li><a href="contact.html" style="color: var(--warm-brown);">Contact</a></li>
+            <li>
+                <a href="#" id="cart-toggle" style="position: relative; color: var(--warm-brown);">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count-indicator" style="position: absolute; top: -8px; right: -12px; background: var(--rose-pink); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                </a>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <span style="background-color: var(--warm-brown);"></span>
+            <span style="background-color: var(--warm-brown);"></span>
+            <span style="background-color: var(--warm-brown);"></span>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="reveal active">
+            <h1 class="page-title" style="font-size: 4rem;">Get in Touch</h1>
+            <p style="font-size: 1.2rem; margin-top: 10px; color: var(--gold-accent);">We'd love to hear from you.</p>
+        </div>
+    </header>
+
+    <section class="section-padding" style="background-color: var(--soft-cream);">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- Info Column -->
+                <div class="reveal-left">
+                    <h2 class="section-title">Visit Us</h2>
+                    <p style="margin-bottom: 40px; color: #666; font-size: 1.1rem;">Stop by our flagship bakery to experience the aroma of fresh artisan bread and pastries baked daily.</p>
+                    
+                    <div class="contact-info-card">
+                        <div class="contact-icon-box">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div class="contact-info-text">
+                                <h4>Our Address</h4>
+                                <p>Urban Stay, Puttur</p>
+                            </div>
+                        </div>
+                        <div class="contact-icon-box">
+                            <i class="fa-solid fa-phone"></i>
+                            <div class="contact-info-text">
+                                <h4>Phone</h4>
+                                <p>9000191009</p>
+                            </div>
+                        </div>
+                        <div class="contact-icon-box">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div class="contact-info-text">
+                                <h4>Email</h4>
+                                <p>hello@rosewoodbakery.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-icon-box" style="margin-bottom: 0;">
+                            <i class="fa-regular fa-clock"></i>
+                            <div class="contact-info-text">
+                                <h4>Opening Hours</h4>
+                                <p>Monday - Friday: 7:00 AM - 7:00 PM<br>Saturday - Sunday: 8:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Column -->
+                <div class="reveal-right">
+                    <div class="contact-info-card" style="margin-bottom: 0;">
+                        <h2 class="section-title" style="font-size: 2rem; margin-bottom: 20px;">Send a Message</h2>
+                        <form action="#" method="POST">
+                            <div class="form-group">
+                                <label style="display:block; margin-bottom: 5px; color: var(--warm-brown);">Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label style="display:block; margin-bottom: 5px; color: var(--warm-brown);">Email</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label style="display:block; margin-bottom: 5px; color: var(--warm-brown);">Message</label>
+                                <textarea class="form-control" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Map Embed -->
+            <div class="map-section reveal">
+                <!-- Soft realistic map aesthetic with CSS filter applied up top -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1d3305.715220358442!2d-118.40035638478426!3d34.05128088060649!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc04d6d147ab%3A0xd6c7c379fd081ed1!2sBeverly%20Hills%2C%20CA%2090210!5e0!3m2!1sen!2sus!4v1680123456789!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Footer -->
+    <footer class="footer reveal">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h2 class="logo" style="margin-bottom: 20px; font-family: var(--font-heading); font-size: 2rem;">Rosewood</h2>
+                    <p>Elevating the art of baking with premium ingredients and unparalleled passion.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="events.html">Catering</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rosewood Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Side Panel -->
+    <div id="cart-panel" class="cart-panel">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="cart-close" class="cart-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <!-- Items injected here by cart.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">₹0</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Notification Toast (Hidden by default) -->
+    <div id="cart-toast" style="position: fixed; bottom: -100px; right: 20px; background: rgba(107, 79, 79, 0.95); color: #fff; padding: 15px 25px; border-radius: 30px; z-index: 1000; transition: bottom 0.4s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+        <i class="fa-solid fa-check-circle" style="color: var(--gold-accent); margin-right: 10px;"></i> Added to Cart Successfully
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/scroll-animations.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

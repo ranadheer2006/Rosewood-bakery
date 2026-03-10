@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Rosewood Bakery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/glassmorphism.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            height: 40vh;
+            background-color: var(--warm-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--soft-cream);
+            padding-top: var(--nav-height);
+        }
+        .menu-category {
+            margin-bottom: 80px;
+        }
+        .menu-category-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--warm-brown);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .menu-category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--rose-pink);
+        }
+        /* Override body bg for menu to help glassmorphism pop */
+        body {
+            background-image: radial-gradient(circle at top right, #fff, var(--soft-cream) 70%);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar scrolled" style="background-color: rgba(255, 245, 240, 0.95);">
+        <a href="index.html" class="logo" style="color: var(--warm-brown);">Rosewood</a>
+        <ul class="nav-links">
+            <li><a href="index.html" style="color: var(--warm-brown);">Home</a></li>
+            <li><a href="about.html" style="color: var(--warm-brown);">Our Story</a></li>
+            <li><a href="menu.html" style="color: var(--warm-brown);">Menu</a></li>
+            <li><a href="gallery.html" style="color: var(--warm-brown);">Gallery</a></li>
+            <li><a href="events.html" style="color: var(--warm-brown);">Events</a></li>
+            <li><a href="contact.html" style="color: var(--warm-brown);">Contact</a></li>
+            <li>
+                <a href="#" id="cart-toggle" style="position: relative; color: var(--warm-brown);">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count-indicator" style="position: absolute; top: -8px; right: -12px; background: var(--rose-pink); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                </a>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <span style="background-color: var(--warm-brown);"></span>
+            <span style="background-color: var(--warm-brown);"></span>
+            <span style="background-color: var(--warm-brown);"></span>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="reveal active">
+            <h1 class="page-title" style="font-size: 4rem;">Our Menu</h1>
+            <p style="font-size: 1.2rem; margin-top: 10px; color: var(--rose-pink);">Baked daily with love.</p>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="container" id="dynamic-menu-container">
+            <!-- Products will be dynamically injected here by menu-data.js -->
+        </div>
+    </section>
+
+    <!-- Animated Footer -->
+    <footer class="footer reveal">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h2 class="logo" style="margin-bottom: 20px; font-family: var(--font-heading); font-size: 2rem;">Rosewood</h2>
+                    <p>Elevating the art of baking with premium ingredients and unparalleled passion.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="events.html">Catering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot" style="margin-right: 10px;"></i> Urban Stay, Puttur</li>
+                        <li><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> 9000191009</li>
+                        <li><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> hello@rosewoodbakery.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for exclusive offers and updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rosewood Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Side Panel -->
+    <div id="cart-panel" class="cart-panel">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="cart-close" class="cart-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <!-- Items injected here by cart.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">₹0</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Notification Toast (Hidden by default) -->
+    <div id="cart-toast" style="position: fixed; bottom: -100px; right: 20px; background: rgba(107, 79, 79, 0.95); color: #fff; padding: 15px 25px; border-radius: 30px; z-index: 1000; transition: bottom 0.4s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+        <i class="fa-solid fa-check-circle" style="color: var(--gold-accent); margin-right: 10px;"></i> Added to Cart Successfully
+    </div>
+
+    <script src="js/menu-data.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/scroll-animations.js"></script>
+    <script src="js/tilt.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

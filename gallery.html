@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Rosewood Bakery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            height: 40vh;
+            background-color: var(--soft-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--warm-brown);
+            padding-top: var(--nav-height);
+        }
+        
+        /* Masonry Grid CSS */
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 20px;
+            padding: 20px 0;
+        }
+        
+        @media (max-width: 900px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (max-width: 600px) {
+            .masonry-grid { column-count: 1; }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(107, 79, 79, 0.1);
+        }
+
+        .masonry-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .masonry-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .masonry-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(107, 79, 79, 0.4);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-cream);
+            font-size: 2rem;
+        }
+
+        .masonry-item:hover .masonry-overlay {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+            transition: transform 0.4s ease;
+            transform: scale(0.95);
+        }
+        
+        .lightbox.active img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px; right: 30px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2001;
+            transition: color 0.3s;
+        }
+        .lightbox-close:hover { color: var(--rose-pink); }
+
+        .lightbox-prev, .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+            font-size: 3rem;
+            cursor: pointer;
+            padding: 20px;
+            transition: color 0.3s;
+            z-index: 2001;
+        }
+        .lightbox-prev:hover, .lightbox-next:hover { color: var(--gold-accent); }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar scrolled" style="background-color: var(--soft-cream);">
+        <a href="index.html" class="logo" style="color: var(--warm-brown);">Rosewood</a>
+        <ul class="nav-links">
+            <li><a href="index.html" style="color: var(--warm-brown);">Home</a></li>
+            <li><a href="about.html" style="color: var(--warm-brown);">Our Story</a></li>
+            <li><a href="menu.html" style="color: var(--warm-brown);">Menu</a></li>
+            <li><a href="gallery.html" style="color: var(--warm-brown);">Gallery</a></li>
+            <li><a href="events.html" style="color: var(--warm-brown);">Events</a></li>
+            <li><a href="contact.html" style="color: var(--warm-brown);">Contact</a></li>
+            <li>
+                <a href="#" id="cart-toggle" style="position: relative; color: var(--warm-brown);">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count-indicator" style="position: absolute; top: -8px; right: -12px; background: var(--rose-pink); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                </a>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <span style="background-color: var(--warm-brown);"></span>
+            <span style="background-color: var(--warm-brown);"></span>
+            <span style="background-color: var(--warm-brown);"></span>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="reveal active">
+            <h1 class="page-title" style="font-size: 4rem;">Gallery</h1>
+            <p style="font-size: 1.2rem; margin-top: 10px; color: var(--gold-accent);">A visual taste of our artisan craft.</p>
+        </div>
+    </header>
+
+    <section class="section-padding" style="background-color: var(--soft-cream); padding-top: 0;">
+        <div class="container">
+            <div class="masonry-grid stagger-container">
+                <!-- Image 1 -->
+                <div class="masonry-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=800" alt="Chocolate Cake">
+                    <div class="masonry-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <!-- Image 2 -->
+                <div class="masonry-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1549903072-7e6e0bedb7fb?auto=format&fit=crop&q=80&w=800" alt="Croissants">
+                    <div class="masonry-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <!-- Image 3 -->
+                <div class="masonry-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1556206079-a78b4bd8a2a8?auto=format&fit=crop&q=80&w=800" alt="Baker">
+                    <div class="masonry-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <!-- Image 4 -->
+                <div class="masonry-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1628189873111-e6e66e06b9b1?auto=format&fit=crop&q=80&w=800" alt="Baguette">
+                    <div class="masonry-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <!-- Image 5 -->
+                <div class="masonry-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&q=80&w=800" alt="Macarons">
+                    <div class="masonry-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <!-- Image 6 -->
+                <div class="masonry-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f40ce88f7?auto=format&fit=crop&q=80&w=800" alt="Bakery Display">
+                    <div class="masonry-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                 <!-- Image 7 -->
+                 <div class="masonry-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1605809712795-0cd8fc2574e4?auto=format&fit=crop&q=80&w=800" alt="Pain au Chocolat">
+                    <div class="masonry-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                 <!-- Image 8 -->
+                 <div class="masonry-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1589367920969-ab8e050eb0e9?auto=format&fit=crop&q=80&w=800" alt="Sourdough">
+                    <div class="masonry-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Element -->
+    <div class="lightbox" id="lightbox">
+        <i class="fa-solid fa-xmark lightbox-close" id="lightbox-close"></i>
+        <i class="fa-solid fa-chevron-left lightbox-prev" id="lightbox-prev"></i>
+        <img src="" alt="Popup Image" id="lightbox-img">
+        <i class="fa-solid fa-chevron-right lightbox-next" id="lightbox-next"></i>
+    </div>
+
+    <!-- Animated Footer (Same base as other pages) -->
+    <footer class="footer reveal">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h2 class="logo" style="margin-bottom: 20px; font-family: var(--font-heading); font-size: 2rem;">Rosewood</h2>
+                    <p>Elevating the art of baking with premium ingredients and unparalleled passion.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p>Urban Stay, Puttur<br>Phone: 9000191009</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rosewood Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Side Panel -->
+    <div id="cart-panel" class="cart-panel">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="cart-close" class="cart-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <!-- Items injected here by cart.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">₹0</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Notification Toast (Hidden by default) -->
+    <div id="cart-toast" style="position: fixed; bottom: -100px; right: 20px; background: rgba(107, 79, 79, 0.95); color: #fff; padding: 15px 25px; border-radius: 30px; z-index: 1000; transition: bottom 0.4s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+        <i class="fa-solid fa-check-circle" style="color: var(--gold-accent); margin-right: 10px;"></i> Added to Cart Successfully
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/scroll-animations.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

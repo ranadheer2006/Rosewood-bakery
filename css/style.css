@@ -1,0 +1,110 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --rose-pink: #E89CA6;
+  --soft-cream: #FFF5F0;
+  --warm-brown: #6B4F4F;
+  --light-beige: #F6E7E1;
+  --gold-accent: #C9A66B;
+  
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --nav-height: 80px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--soft-cream);
+  color: var(--warm-brown);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.section-padding {
+  padding: 120px 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--warm-brown);
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--rose-pink);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 3rem;
+  font-weight: 500;
+}
+
+/* Base Button */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: var(--font-body);
+}
+
+.btn-primary {
+  background-color: var(--warm-brown);
+  color: var(--soft-cream);
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(201, 166, 107, 0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--soft-cream);
+  border: 1px solid var(--soft-cream);
+}
+
+.btn-outline:hover {
+  background-color: var(--soft-cream);
+  color: var(--warm-brown);
+}
